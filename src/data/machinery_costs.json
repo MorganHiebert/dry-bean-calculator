@@ -1,0 +1,106 @@
+{
+  "2026": {
+    "Black Bean": {
+      "inoculants": 103.35,
+      "fuel": 22.44,
+      "repair": 13.04,
+      "labour": 21,
+      "utilities": 5.77,
+      "herbicides": 86.47,
+      "insecticides": 0,
+      "fungicides": 9.93,
+      "machineryDepreciation": 53.66,
+      "machineryInvestment": 33.85,
+      "interest": 12.79,
+      "cropPricePerKg": 0.595,
+      "seedCostPerAcre": 109.45,
+      "nitrogenCostPerKg": 1.804348,
+      "phosphorusCostPerKg": 2.118311,
+      "seedCostPerKg": 4.39,
+      "dryingAndOtherCosts": 17.75,
+      "landTaxes": 20,
+      "storage": 7.3
+    },
+    "Pinto Bean": {
+      "inoculants": 103.35,
+      "fuel": 28.14,
+      "repair": 25,
+      "labour": 28,
+      "utilities": 14.75,
+      "herbicides": 83.25,
+      "insecticides": 0,
+      "fungicides": 48,
+      "machineryDepreciation": 39.75,
+      "machineryInvestment": 104.38,
+      "interest": 16.83,
+      "cropPricePerKg": 0.77,
+      "seedCostPerAcre": 102,
+      "nitrogenCostPerKg": 1.804348,
+      "phosphorusCostPerKg": 2.118311,
+      "seedCostPerKg": 3.58,
+      "dryingAndOtherCosts": 17.75,
+      "landTaxes": 20,
+      "storage": 7.69
+    }
+  },
+  "5yr": {
+    "Black Bean": {
+      "inoculants": 103.35,
+      "fuel": 22.33,
+      "repair": 11.774,
+      "labour": 20.46,
+      "utilities": 4.786,
+      "herbicides": 75.884,
+      "insecticides": 2.29,
+      "fungicides": 8.016,
+      "machineryDepreciation": 48.444,
+      "machineryInvestment": 23.78,
+      "interest": 9.618,
+      "cropPricePerKg": 1.027305261,
+      "seedCostPerAcre": 88.264,
+      "nitrogenCostPerKg": 2.063043513,
+      "phosphorusCostPerKg": 1.915510026,
+      "seedCostPerKg": 3.538552481,
+      "dryingAndOtherCosts": 38.63891,
+      "landTaxes": 41.06575,
+      "storage": 15.3621273
+    },
+    "Pinto Bean": {
+      "inoculants": 103.35,
+      "fuel": 21.284,
+      "repair": 11.196,
+      "labour": 20.22,
+      "utilities": 4.478,
+      "herbicides": 69.856,
+      "insecticides": 14.834,
+      "fungicides": 7.838,
+      "machineryDepreciation": 46.068,
+      "machineryInvestment": 20.232,
+      "interest": 8.204,
+      "cropPricePerKg": 1.053810473,
+      "seedCostPerAcre": 81.224,
+      "nitrogenCostPerKg": 1.919565217,
+      "phosphorusCostPerKg": 1.715091973,
+      "seedCostPerKg": 3.255803699,
+      "dryingAndOtherCosts": 38.9190375,
+      "landTaxes": 44.4789,
+      "storage": 16.5412087
+    }
+  },
+  "machineryRates": {
+    "2026": {
+      "seeding": {
+        "fixedCost": 139.42,
+        "workRate": 14
+      },
+      "harvest": {
+        "fixedCost": 177.83,
+        "workRate": 8
+      },
+      "pesticide": {
+        "fixedCost": 331.02,
+        "workRate": 70
+      }
+    }
+  }
+}

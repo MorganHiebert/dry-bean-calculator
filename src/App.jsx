@@ -2,11 +2,12 @@ import { useState } from 'react';
 import Introduction from './components/Introduction';
 import Assumptions from './components/Assumptions';
 import Rotation1 from './components/rotation1';
-import Rotation2 from './components/rotation2';
+import Rotation2 from './components/Rotation2';
 import Cost from './components/Cost';
 import Yield from './components/Yield';
 import Comparison from './components/Comparison';
 import Graphs from './components/Graphs';
+import EditableCellsProvider from './context/EditableCellsProvider.jsx';
 
 // Context Providers
 
@@ -38,10 +39,6 @@ function App() {
         return <Introduction />;
       case 'Assumptions':
         return <Assumptions />;
-      case 'rotation1':
-        return <Rotation1 />;
-      case 'rotation2':
-        return <Rotation2/>; 
       case 'Cost':
         return <Cost/>; 
       case 'Yield':
@@ -55,11 +52,14 @@ function App() {
     }
   };
 
+  const isRotationPage = activeTab === 'Rotation1' || activeTab === 'Rotation2';
+
   // The HTML/JSX code defining the layout, navigation, and page wrapper hooks
   return (
     // Nested global providers safely preserve and share data across all tabs instantly
 
-        <div className="app-shell" style={{ alignItems: 'center' }}>
+    <EditableCellsProvider>
+      <div className="app-shell" style={{ alignItems: 'center' }}>
           <nav className="app-nav">
             <select
               className="mobile-tab-select"
@@ -85,9 +85,16 @@ function App() {
             </div>
           </nav>
           <div className="tab-content">
-            {renderContent()}
+            <div hidden={activeTab !== 'Rotation1'}>
+              <Rotation1 />
+            </div>
+            <div hidden={activeTab !== 'Rotation2'}>
+              <Rotation2 />
+            </div>
+            {!isRotationPage && renderContent()}
           </div>
-        </div>
+      </div>
+    </EditableCellsProvider>
 
   );
 }

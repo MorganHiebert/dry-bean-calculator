@@ -1,3 +1,4 @@
+/*basic app stuff*/
 :root {
   /* DYNAMIC SCALING: Scales everything globally from 13px on mobile up to 18px on desktop */
   font-size: clamp(13px, 1.2vw + 10px, 18px);
@@ -25,27 +26,7 @@ a:hover {
   color: #535bf2;
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-h2 {
-  font-size: 2.2em;
-  line-height: 1.2;
-}
-
-h3 {
-  font-size: 1.6em;
-  line-height: 1.3;
-}
-
+/*button tabs*/
 button {
   border-radius: 8px;
   border: 1px solid transparent;
@@ -71,6 +52,7 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+/*light scheme*/
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
@@ -84,12 +66,6 @@ button:focus-visible {
   }
 }
 
-h4 {
-  color: #ff9800; 
-  margin-top: 0;
-}
-
-/* FIXED: Changed to fixed/auto layout strategy to allow maximum compaction */
 table {
    border: 1px solid;
    border-collapse: collapse;
@@ -97,178 +73,43 @@ table {
    max-width: 100% !important;
    text-align: left; 
    table-layout: auto; 
-   margin-bottom: 12px; 
+   margin-bottom: 12px; padding: 8px;
 }
 
 tr {
   border-bottom: 2px solid;
 }
 
-input {
-  border: 1px solid #666;
-  padding: 5px;
-  width: 70px;
-  border-radius: 4px;
+td {
+  padding: 8px;
 }
 
-table td input,
-table td select,
-table td textarea {
-  display: block;
-  margin: 0 auto;
-}
-
-/* ==========================================================================
-   DESKTOP HELPER STYLES FOR THE REFACTOR 
-   ========================================================================== */
-.table-border-box {
-  border: 1px solid #666;
-  padding: 10px 10px 18px 10px; 
-  box-sizing: border-box;
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow-x: auto !important; 
-  display: block !important;    
-}
-
-.crop-cell {
-  text-transform: capitalize;
+th {
   padding: 5px;
 }
 
-.total-cell {
-  text-align: center;
+td.total {
   color: green;
 }
 
-.summary-label {
-  text-align: right;
-  font-weight: bold;
-  background-color: rgba(88, 172, 95, 0.32);
+.selector {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 1rem;
 }
 
-.summary-value {
-  font-weight: bold;
-  text-align: center;
-  background-color: rgba(88, 172, 95, 0.32);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* FIXED: Clean column layout ensures full-screen width tracking */
-.cost-tables-main-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+select {
+  padding: 8px;
   width: 100%;
 }
 
-/* FIXED: Reconfigured to stay vertical stack (column) */
-.simplified-row {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+button.reset {
+  background-color: red;
+  display: block;
+  margin-left: auto;
+}
+
+input {
   width: 100%;
-}
-
-/* FIXED: Panels take up 100% full footprint width */
-.simplified-panel {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0; 
-}
-
-/* ==========================================================================
-   MOBILE FORCE SCALE PRESET (Max-Width 768px)
-   ========================================================================== */
-@media (max-width: 768px) {
-  body {
-    padding: 0;
-  }
-  
-  button {
-    font-size: 0.8rem !important;
-    padding: 0.4rem 0.6rem !important;
-  }
-  
-  /* FIXED: Main layout stays stacked vertically at 100% screen size */
-  .simplified-row {
-    flex-direction: column !important;
-    gap: 1rem !important;
-    width: 100% !important;
-  }
-  
-  .simplified-panel {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-  
-  .table-flex-container > div {
-    flex: 1 1 100% !important;
-  }
-
-  /* CRITICAL COMPACTION FIX: Collapses table boundaries to squeeze out gaps */
-  .table-border-box {
-    padding: 4px 4px 16px 4px !important; 
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: auto !important; 
-    display: block !important;
-  }
-
-  .responsive-table-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: auto !important;
-    display: block !important;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 12px !important; 
-  }
-
-  /* FIXED: Table forces cells to squeeze close together rather than spreading horizontally */
-  table, .responsive-table {
-    width: auto !important;       /* Allows table to collapse tightly around text */
-    min-width: 100% !important;   /* Ensures it fills container context without bloating */
-    max-width: 100% !important;
-    display: table !important;
-    white-space: nowrap;
-    margin-bottom: 4px !important; 
-  }
-
-  /* Highly compressed input fields to reduce horizontal column weight */
-  input, .responsive-table input {
-    width: 52px !important; 
-    max-width: 52px !important;
-    padding: 2px 4px !important; 
-    font-size: 0.8em !important; 
-    text-align: center !important;
-    box-sizing: border-box;
-    height: auto !important;
-  }
-
-  /* ABSOLUTE MINIMAL SPACING PROFILE: Squeezes margins/paddings out of data cells */
-  tr, td, th, 
-  .responsive-table tr, 
-  .responsive-table td, 
-  .responsive-table th {
-    font-size: 0.82em !important; /* Extremely clean readable footprint scale */
-    padding: 4px 6px 5px 6px !important; /* Shrunk padding to bring columns tight and compact */
-    line-height: 1.2 !important;
-  }
-
-  /* Shrinks selector inputs slightly to match compact profile */
-  .table-border-box select, 
-  table select {
-    max-width: 110px !important;
-    font-size: 0.8em !important;
-    padding: 2px !important;
-  }
-
-  table td[style*="paddingRight"], 
-  table td[style*="padding-right"] {
-    padding-right: 4px !important;
-  }
 }
